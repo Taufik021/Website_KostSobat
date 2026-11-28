@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kost Griya Landungsari — Hunian Nyaman & Modern di Malang</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Three.js r128 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="antialiased text-slate-800 selection:bg-blue-600 selection:text-white">
+
+    <!-- ==================== HEADER & NAVBAR STICKY ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center text-white shadow-lg shadow-blue-600/25 group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span
+                            class="font-display font-bold text-lg tracking-tight text-slate-900 block leading-none">Kost
+                            Griya</span>
+                        <span class="text-xs font-semibold text-blue-600 tracking-wider uppercase">Landungsari</span>
+                    </div>
+                </a>
+
+                <nav class="hidden xl:flex items-center gap-1">
+                    <a href="#beranda"
+                        class="nav-link px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50/70 transition-all">Beranda</a>
+                    <a href="#fasilitas"
+                        class="nav-link px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50/70 transition-all">Fasilitas</a>
+                    <a href="#lorong-section"
+                        class="nav-link px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50/70 transition-all">Lorong
+                        Kost</a>
+                    <a href="#galeri"
+                        class="nav-link px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50/70 transition-all">Galeri</a>
+                    <a href="#harga"
+                        class="nav-link px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50/70 transition-all">Harga</a>
+                    <a href="#lokasi"
+                        class="nav-link px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50/70 transition-all">Lokasi</a>
+                </nav>
+
+                <div class="flex items-center gap-2">
+                    <a href="https://wa.me/6281234567890?text=Halo%20Pengelola%20Kost%20Griya%20Landungsari,%20saya%20tertarik%20dengan%20kamar%20kost%20Rp500.000."
+                        target="_blank" rel="noopener noreferrer"
+                        class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-md shadow-blue-600/20 hover:shadow-lg hover:shadow-blue-600/30 transition-all">
+                        <span>Hubungi Pengelola</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Buka Menu Navigasi"
+                        class="xl:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none transition-colors">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor"
+                            stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu"
+            class="hidden xl:hidden bg-white/95 backdrop-blur-xl border-b border-slate-200 px-4 pt-2 pb-5 space-y-1 shadow-xl">
+            <a href="#beranda"
+                class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">Beranda</a>
+            <a href="#fasilitas"
+                class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">Fasilitas
+                Kost</a>
+            <a href="#lorong-section"
+                class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">5
+                Bagian Lorong Kost</a>
+            <a href="#galeri"
+                class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">Galeri
+                Kost</a>
+            <a href="#harga"
+                class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">Harga
+                Kost</a>
+            <a href="#lokasi"
+                class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">Lokasi
+                Kost</a>
+            <div class="pt-2">
+                <a href="https://wa.me/6281234567890?text=Halo%20Pengelola%20Kost%20Griya%20Landungsari,%20saya%20tertarik%20dengan%20kamar%20kost%20Rp500.000."
+                    target="_blank" rel="noopener noreferrer"
+                    class="block text-center w-full px-4 py-3 rounded-xl bg-blue-600 text-white font-semibold text-sm shadow-md">
+                    Hubungi via WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 1. HALAMAN UTAMA (HERO SECTION) ==================== -->
+    <section id="beranda"
+        class="relative pt-24 pb-16 md:pt-32 md:pb-24 lg:min-h-screen flex items-center overflow-hidden">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-blue-400/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-sky-300/20 rounded-full blur-3xl pointer-events-none">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-badge text-blue-700 text-xs sm:text-sm font-semibold animate-float-subtle">
+                        <span class="w-2 h-2 rounded-full bg-blue-600 animate-ping"></span>
+                        <span>Landungsari, Gang 7 • Malang, Jawa Timur</span>
+                    </div>
+
+                    <h1
+                        class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] text-slate-900 leading-[1.15] tracking-tight">
+                        Temukan Hunian Nyaman untuk <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-sky-500">Masa
+                            Depanmu</span>
+                    </h1>
+
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Kost modern minimalis 3 lantai dengan lingkungan tenang, bersih, aman, dan sangat strategis di
+                        area
+                        Landungsari, Malang. Dilengkapi area lorong yang luas serta fasilitas penunjang lengkap.
+                    </p>
+
+                    <div
+                        class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-4 pt-2">
+
+                        <div
+                            class="glass-badge px-6 py-4 rounded-2xl flex items-center gap-4 animate-float-slow border-blue-200/80 relative overflow-hidden text-left shadow-lg">
+                            <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-blue-600 to-sky-500">
+                            </div>
+                            <div
+                                class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-600/20">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Harga
+                                    Sewa Kost</span>
+                                <span
+                                    class="font-display font-extrabold text-2xl sm:text-3xl text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-blue-500 block leading-tight">
+                                    Rp500.000
+                                </span>
+                                <span class="block text-xs font-medium text-slate-600 mt-0.5">
+                                    Hunian nyaman dengan fasilitas yang tersedia
+                                </span>
+                            </div>
+                        </div>
+
+                        <a href="#fasilitas"
+                            class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold text-base shadow-xl shadow-blue-600/25 hover:shadow-blue-600/40 hover:-translate-y-0.5 transition-all duration-300 shrink-0">
+                            <span>Lihat Fasilitas</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 relative">
+                    <div
+                        class="relative w-full h-[360px] sm:h-[440px] lg:h-[500px] rounded-3xl glass-card overflow-hidden shadow-2xl border border-white/90">
+                        <div id="hero-3d-container" class="w-full h-full"></div>
+
+                        <div
+                            class="absolute top-4 left-4 glass-badge px-3.5 py-2 rounded-xl flex items-center gap-2 pointer-events-none animate-float-delayed">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                            <span class="text-xs font-semibold text-slate-700">Bangunan Kost 3D Interaktif (3
+                                Lantai)</span>
+                        </div>
+
+                        <div
+                            class="absolute bottom-4 right-4 glass-badge px-3.5 py-2 rounded-xl flex items-center gap-2 pointer-events-none">
+                            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
+                            </svg>
+                            <span class="text-xs font-medium text-slate-600">Geser untuk memutar bangunan 3D</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="hidden sm:flex items-center gap-3 glass-badge px-4 py-3 rounded-2xl absolute -bottom-5 -left-5 animate-float-slow pointer-events-none">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-md">
+                            3 Lt
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-800">Bangunan 3 Lantai Bersih</p>
+                            <p class="text-[11px] text-slate-500">Landungsari Gang 7 No. 16</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. FASILITAS KOST & DALAM KAMAR (3D FLOATING CAROUSEL) ==================== -->
+    <section id="fasilitas" class="py-20 md:py-28 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 md:mb-14">
+                <span id="fasilitas-badge"
+                    class="inline-block px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-600 text-xs font-bold uppercase tracking-wider mb-3">
+                    Fasilitas Bersama
+                </span>
+                <h2 id="fasilitas-title"
+                    class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight mb-4">
+                    Fasilitas Kost
+                </h2>
+                <p id="fasilitas-desc" class="text-slate-600 text-sm sm:text-base">
+                    Geser kartu foto 3D ke kanan dan kiri untuk melihat fasilitas bersama yang tersedia bagi seluruh
+                    penghuni kost.
+                </p>
+
+                <div class="inline-flex items-center p-1.5 rounded-2xl glass-card mt-6 gap-1.5 shadow-sm">
+                    <button type="button" id="tab-fasilitas-kost" onclick="switchFasilitasTab('kost')"
+                        class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 bg-blue-600 text-white shadow-md shadow-blue-600/25">
+                        Fasilitas Kost
+                    </button>
+                    <button type="button" id="tab-fasilitas-kamar" onclick="switchFasilitasTab('kamar')"
+                        class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 text-slate-600 hover:text-blue-600 hover:bg-blue-50/60">
+                        Fasilitas Dalam Kamar
+                    </button>
+                </div>
+            </div>
+
+            <div class="carousel-3d-viewport relative" id="fasilitas-carousel-viewport">
+                <div class="carousel-3d-stage" id="fasilitas-carousel-stage"></div>
+
+                <div class="flex items-center justify-center gap-4 mt-4 sm:mt-6">
+                    <button id="fasilitas-prev" aria-label="Fasilitas Sebelumnya"
+                        class="w-12 h-12 rounded-2xl glass-card flex items-center justify-center text-slate-700 hover:text-blue-600 hover:border-blue-300 hover:scale-105 active:scale-95 transition-all shadow-md">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+
+                    <div id="fasilitas-dots" class="flex items-center gap-2 px-3 py-2 rounded-full glass-badge"></div>
+
+                    <button id="fasilitas-next" aria-label="Fasilitas Berikutnya"
+                        class="w-12 h-12 rounded-2xl glass-card flex items-center justify-center text-slate-700 hover:text-blue-600 hover:border-blue-300 hover:scale-105 active:scale-95 transition-all shadow-md">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4, 5, 6, 7, 8. 5 BAGIAN LORONG KOST ==================== -->
+    <div id="lorong-section" class="py-12 bg-slate-100/70 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span
+                    class="inline-block px-3.5 py-1.5 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider mb-3">
+                    5 Bagian Lorong & Bagian Depan Kamar
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight mb-4">
+                    Jelajahi Lorong Kost Berdasarkan Lantai & Kamar
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Setiap lorong terbagi secara jelas sesuai posisi lantai dan kamar penghuni. Klik foto untuk
+                    memperbesar tampilan (zoom).
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
+                    <a href="#lorong-lt1"
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 hover:text-blue-600 hover:border-blue-300 transition-all">
+                        Lorong Lantai 1
+                    </a>
+                    <a href="#lorong-lt2-1"
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 hover:text-blue-600 hover:border-blue-300 transition-all">
+                        Lorong Lantai 2 – Bagian 1
+                    </a>
+                    <a href="#lorong-lt2-2"
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 hover:text-blue-600 hover:border-blue-300 transition-all">
+                        Lorong Lantai 2 – Bagian 2
+                    </a>
+                    <a href="#lorong-lt2-3"
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 hover:text-blue-600 hover:border-blue-300 transition-all">
+                        Lorong Lantai 2 – Bagian 3
+                    </a>
+                    <a href="#lorong-lt3"
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 hover:text-blue-600 hover:border-blue-300 transition-all">
+                        Lorong Lantai 3
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. LORONG LANTAI 1 (KAMAR 1, 2, 3) -->
+    <section id="lorong-lt1" class="py-16 md:py-24 border-b border-slate-200/80 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 space-y-5">
+                    <div
+                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider">
+                        <span>Bagian 1 • Lantai 1</span>
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">
+                        Lorong Lantai 1 &amp; Depan Kamar
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Akses lorong lantai dasar yang bersih, terang, dan tertata rapi. Langsung terhubung dengan area
+                        pintu depan kamar nomor 1, 2, dan 3.
+                    </p>
+
+                    <div class="space-y-2 pt-1">
+                        <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Nomor Kamar di
+                            Lorong Ini:</span>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span
+                                class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-sm shadow-sm flex items-center gap-1.5">Kamar 1</span>
+                            <span
+                                class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-sm shadow-sm flex items-center gap-1.5">Kamar 2</span>
+                            <span
+                                class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-sm shadow-sm flex items-center gap-1.5">Kamar 3</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <a href="#lorong-lt2-1"
+                            class="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700">
+                            <span>Lanjut ke Lorong Lantai 2 (Bagian 1)</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="card-3d-inner glass-card p-3 group cursor-pointer relative overflow-hidden"
+                        onclick="openLightbox('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85', 'Lorong Lantai 1 (Akses Utama Kamar 1, 2, 3)')">
+                        <div class="relative h-60 rounded-xl overflow-hidden bg-slate-100">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=85"
+                                alt="Foto Lorong Lantai 1"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-slate-900/30 group-hover:bg-slate-900/10 transition-colors flex items-center justify-center">
+                                <span
+                                    class="glass-badge px-3 py-1.5 rounded-lg text-xs font-bold text-slate-800 shadow-md">🔍
+                                    Klik untuk Zoom</span>
+                            </div>
+                        </div>
+                        <div class="pt-3 px-1 pb-1">
+                            <p class="font-bold text-sm text-slate-800">Foto Lorong Lantai 1</p>
+                            <p class="text-xs text-slate-500">Kondisi akses koridor utama lantai dasar</p>
+                        </div>
+                    </div>
+
+                    <div class="card-3d-inner glass-card p-3 group cursor-pointer relative overflow-hidden"
+                        onclick="openLightbox('https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1200&q=85', 'Bagian Depan Kamar 1, 2, dan 3')">
+                        <div class="relative h-60 rounded-xl overflow-hidden bg-slate-100">
+                            <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=800&q=85"
+                                alt="Bagian Depan Kamar 1, 2, 3"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-slate-900/30 group-hover:bg-slate-900/10 transition-colors flex items-center justify-center">
+                                <span
+                                    class="glass-badge px-3 py-1.5 rounded-lg text-xs font-bold text-slate-800 shadow-md">🔍
+                                    Klik untuk Zoom</span>
+                            </div>
+                        </div>
+                        <div class="pt-3 px-1 pb-1">
+                            <p class="font-bold text-sm text-slate-800">Bagian Depan Kamar 1, 2, 3</p>
+                            <p class="text-xs text-slate-500">Pintu kamar tertata rapi dan bersih</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. LORONG LANTAI 2 – BAGIAN 1 (KAMAR 4, 5) -->
+    <section id="lorong-lt2-1" class="py-16 md:py-24 bg-white/70 border-b border-slate-200/80 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 space-y-5">
+                    <div
+                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider">
+                        <span>Bagian 2 • Lantai 2 (Area 1)</span>
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">
+                        Lorong Lantai 2 – Bagian 1
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Lorong pertama di lantai 2 dengan suasana tenang dan nyaman, berada tepat di depan pintu kamar
+                        nomor 4 dan 5.
+                    </p>
+
+                    <div class="space-y-2 pt-1">
+                        <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Nomor Kamar di
+                            Lorong Ini:</span>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span
+                                class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-sm shadow-sm flex items-center gap-1.5">Kamar 4</span>
+                            <span
+                                class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-sm shadow-sm flex items-center gap-1.5">Kamar 5</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <a href="#lorong-lt2-2"
+                            class="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700">
+                            <span>Lanjut ke Lorong Lantai 2 (Bagian 2)</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="card-3d-inner glass-card p-3 group cursor-pointer relative overflow-hidden"
+                        onclick="openLightbox('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85', 'Lorong Lantai 2 (Bagian Pertama - Kamar 4 & 5)')">
+                        <div class="relative h-60 rounded-xl overflow-hidden bg-slate-100">
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=85"
+                                alt="Foto Lorong Lantai 2 Bagian 1"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-slate-900/30 group-hover:bg-slate-900/10 transition-colors flex items-center justify-center">
+                                <span
+                                    class="glass-badge px-3 py-1.5 rounded-lg text-xs font-bold text-slate-800 shadow-md">🔍
+                                    Klik untuk Zoom</span>
+                            </div>
+                        </div>
+                        <div class="pt-3 px-1 pb-1">
+                            <p class="font-bold text-sm text-slate-800">Foto Lorong Lantai 2 (Bagian 1)</p>
+                            <p class="text-xs text-slate-500">Pencahayaan terang &amp; sirkulasi optimal</p>
+                        </div>
+                    </div>
+
+                    <div class="card-3d-inner glass-card p-3 group cursor-pointer relative overflow-hidden"
+                        onclick="openLightbox('https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85', 'Bagian Depan Kamar 4 & 5')">
+                        <div class="relative h-60 rounded-xl overflow-hidden bg-slate-100">
+                            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=85"
+                                alt="Bagian Depan Kamar 4 & 5"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-slate-900/30 group-hover:bg-slate-900/10 transition-colors flex items-center justify-center">
+                                <span
+                                    class="glass-badge px-3 py-1.5 rounded-lg text-xs font-bold text-slate-800 shadow-md">🔍
+                                    Klik untuk Zoom</span>
+                            </div>
+                        </div>
+                        <div class="pt-3 px-1 pb-1">
+                            <p class="font-bold text-sm text-slate-800">Bagian Depan Kamar 4 &amp; 5</p>
+                            <p class="text-xs text-slate-500">Akses langsung pintu kamar nomor 4 dan 5</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. LORONG LANTAI 2 – BAGIAN 2 (KAMAR 6, 7, 8) -->
+    <section id="lorong-lt2-2" class="py-16 md:py-24 border-b border-slate-200/80 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 space-y-5">
+                    <div
+                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider">
+                        <span>Bagian 3 • Lantai 2 (Area 2)</span>
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">
+                        Lorong Lantai 2 – Bagian 2
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Lorong kedua di lantai 2 yang menghubungkan area koridor dengan deretan kamar nomor 6, 7, dan 8
+                        dengan sirkulasi udara sejuk.
+                    </p>
+
+                    <div class="space-y-2 pt-1">
+                        <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Nomor Kamar di
+                            Lorong Ini:</span>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span
+                                class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-sm shadow-sm flex items-center gap-1.5">Kamar 6</span>
+                            <span
+                                class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-sm shadow-sm flex items-center gap-1.5">Kamar 7</span>
+                            <span
+                                class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-sm shadow-sm flex items-center gap-1.5">Kamar 8</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <a href="#lorong-lt2-3"
+                            class="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700">
+                            <span>Lanjut ke Lorong Lantai 2 (Bagian 3)</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="card-3d-inner glass-card p-3 group cursor-pointer relative overflow-hidden"
+                        onclick="openLightbox('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=85', 'Lorong Lantai 2 (Bagian Kedua - Kamar 6, 7, 8)')">
+                        <div class="relative h-60 rounded-xl overflow-hidden bg-slate-100">
+                            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=85"
+                                alt="Foto Lorong Lantai 2 Bagian 2"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-slate-900/30 group-hover:bg-slate-900/10 transition-colors flex items-center justify-center">
+                                <span
+                                    class="glass-badge px-3 py-1.5 rounded-lg text-xs font-bold text-slate-800 shadow-md">🔍
+                                    Klik untuk Zoom</span>
+                            </div>
+                        </div>
+                        <div class="pt-3 px-1 pb-1">
+                            <p class="font-bold text-sm text-slate-800">Foto Lorong Lantai 2 (Bagian 2)</p>
+                            <p class="text-xs text-slate-500">Suasana sejuk dan lantai marmer bersih</p>
+                        </div>
+                    </div>
+
+                    <div class="card-3d-inner glass-card p-3 group cursor-pointer relative overflow-hidden"
+                        onclick="openLightbox('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=85', 'Bagian Depan Kamar 6, 7, dan 8')">
+                        <div class="relative h-60 rounded-xl overflow-hidden bg-slate-100">
+                            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=85"
+                                alt="Bagian Depan Kamar 6, 7, 8"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-slate-900/30 group-hover:bg-slate-900/10 transition-colors flex items-center justify-center">
+                                <span
+                                    class="glass-badge px-3 py-1.5 rounded-lg text-xs font-bold text-slate-800 shadow-md">🔍
+                                    Klik untuk Zoom</span>
+                            </div>
+                        </div>
+                        <div class="pt-3 px-1 pb-1">
+                            <p class="font-bold text-sm text-slate-800">Bagian Depan Kamar 6, 7, 8</p>
+                            <p class="text-xs text-slate-500">Pintu kamar nomor 6, 7, dan 8 tertata rapi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. LORONG LANTAI 2 – BAGIAN 3 (KAMAR 9, 10, 11, 12) -->
+    <section id="lorong-lt2-3" class="py-16 md:py-24 bg-white/70 border-b border-slate-200/80 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 space-y-5">
+                    <div
+                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider">
+                        <span>Bagian 4 • Lantai 2 (Area 3)</span>
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">
+                        Lorong Lantai 2 – Bagian 3
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Lorong ketiga di lantai 2 merupakan koridor panjang yang luas di depan deretan kamar nomor 9,
+                        10, 11, dan 12.
+                    </p>
+
+                    <div class="space-y-2 pt-1">
+                        <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Nomor Kamar di
+                            Lorong Ini:</span>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span
+                                class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-sm shadow-sm flex items-center gap-1.5">Kamar 9</span>
+                            <span
+                                class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-sm shadow-sm flex items-center gap-1.5">Kamar 10</span>
+                            <span
+                                class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-sm shadow-sm flex items-center gap-1.5">Kamar 11</span>
+                            <span
+                                class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-sm shadow-sm flex items-center gap-1.5">Kamar 12</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <a href="#lorong-lt3"
+                            class="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700">
+                            <span>Lanjut ke Lorong Lantai 3</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="card-3d-inner glass-card p-3 group cursor-pointer relative overflow-hidden"
+                        onclick="openLightbox('https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&fit=crop&w=1200&q=85', 'Lorong Lantai 2 (Bagian Ketiga - Kamar 9 s/d 12)')">
+                        <div class="relative h-60 rounded-xl overflow-hidden bg-slate-100">
+                            <img src="https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&fit=crop&w=800&q=85"
+                                alt="Foto Lorong Lantai 2 Bagian 3"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-slate-900/30 group-hover:bg-slate-900/10 transition-colors flex items-center justify-center">
+                                <span
+                                    class="glass-badge px-3 py-1.5 rounded-lg text-xs font-bold text-slate-800 shadow-md">🔍
+                                    Klik untuk Zoom</span>
+                            </div>
+                        </div>
+                        <div class="pt-3 px-1 pb-1">
+                            <p class="font-bold text-sm text-slate-800">Foto Lorong Lantai 2 (Bagian 3)</p>
+                            <p class="text-xs text-slate-500">Koridor luas dengan sirkulasi udara maksimal</p>
+                        </div>
+                    </div>
+
+                    <div class="card-3d-inner glass-card p-3 group cursor-pointer relative overflow-hidden"
+                        onclick="openLightbox('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=85', 'Bagian Depan Kamar 9, 10, 11, dan 12')">
+                        <div class="relative h-60 rounded-xl overflow-hidden bg-slate-100">
+                            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=85"
+                                alt="Bagian Depan Kamar 9–12"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-slate-900/30 group-hover:bg-slate-900/10 transition-colors flex items-center justify-center">
+                                <span
+                                    class="glass-badge px-3 py-1.5 rounded-lg text-xs font-bold text-slate-800 shadow-md">🔍
+                                    Klik untuk Zoom</span>
+                            </div>
+                        </div>
+                        <div class="pt-3 px-1 pb-1">
+                            <p class="font-bold text-sm text-slate-800">Bagian Depan Kamar 9, 10, 11, 12</p>
+                            <p class="text-xs text-slate-500">Deretan pintu kamar tertata rapi dan bersih</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. LORONG LANTAI 3 (TAMPILAN LORONG DAN DEPAN KAMAR) -->
+    <section id="lorong-lt3" class="py-16 md:py-24 border-b border-slate-200/80 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 space-y-5">
+                    <div
+                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider">
+                        <span>Bagian 5 • Lantai 3 (Paling Atas)</span>
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">
+                        Lorong Lantai 3 &amp; Depan Kamar
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Lorong lantai teratas yang langsung memperlihatkan bagian depan kamar kost. Menawarkan
+                        pencahayaan alami yang cerah, suasana tenang dan bebas kebisingan.
+                    </p>
+
+                    <div class="space-y-2 pt-1">
+                        <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Kondisi Kamar di
+                            Lantai 3:</span>
+                        <div
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-sm shadow-md">
+                            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>Area Kamar Lantai 3 (Langsung di Depan Lorong)</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <a href="#galeri"
+                            class="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700">
+                            <span>Lanjut ke Galeri Kost</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="card-3d-inner glass-card p-3 group cursor-pointer relative overflow-hidden"
+                        onclick="openLightbox('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85', 'Lorong Lantai 3 (Pencahayaan Alami Cemerlang)')">
+                        <div class="relative h-60 rounded-xl overflow-hidden bg-slate-100">
+                            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=85"
+                                alt="Foto Lorong Lantai 3"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-slate-900/30 group-hover:bg-slate-900/10 transition-colors flex items-center justify-center">
+                                <span
+                                    class="glass-badge px-3 py-1.5 rounded-lg text-xs font-bold text-slate-800 shadow-md">🔍
+                                    Klik untuk Zoom</span>
+                            </div>
+                        </div>
+                        <div class="pt-3 px-1 pb-1">
+                            <p class="font-bold text-sm text-slate-800">Foto Lorong Lantai 3</p>
+                            <p class="text-xs text-slate-500">Koridor terang dengan udara segar lantai 3</p>
+                        </div>
+                    </div>
+
+                    <div class="card-3d-inner glass-card p-3 group cursor-pointer relative overflow-hidden"
+                        onclick="openLightbox('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85', 'Bagian Depan Kamar Lantai 3')">
+                        <div class="relative h-60 rounded-xl overflow-hidden bg-slate-100">
+                            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=85"
+                                alt="Bagian Depan Kamar Lantai 3"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-slate-900/30 group-hover:bg-slate-900/10 transition-colors flex items-center justify-center">
+                                <span
+                                    class="glass-badge px-3 py-1.5 rounded-lg text-xs font-bold text-slate-800 shadow-md">🔍
+                                    Klik untuk Zoom</span>
+                            </div>
+                        </div>
+                        <div class="pt-3 px-1 pb-1">
+                            <p class="font-bold text-sm text-slate-800">Bagian Depan Kamar Lantai 3</p>
+                            <p class="text-xs text-slate-500">Akses langsung di depan pintu kamar lantai 3</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. GALERI KOST ==================== -->
+    <section id="galeri"
+        class="py-20 md:py-28 bg-gradient-to-b from-white via-slate-50/60 to-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 md:mb-14">
+                <span
+                    class="inline-block px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-600 text-xs font-bold uppercase tracking-wider mb-3">
+                    Galeri Foto Kost
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight mb-4">
+                    Suasana &amp; Kondisi Kost
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Geser foto untuk melihat sudut bangunan dan fasilitas. Klik foto mana pun untuk memperbesar (*zoom
+                    lightbox*).
+                </p>
+            </div>
+
+            <div class="carousel-3d-viewport relative" id="galeri-carousel-viewport">
+                <div class="carousel-3d-stage" id="galeri-carousel-stage"></div>
+
+                <div class="flex items-center justify-center gap-4 mt-4 sm:mt-6">
+                    <button id="galeri-prev" aria-label="Foto Sebelumnya"
+                        class="w-12 h-12 rounded-2xl glass-card flex items-center justify-center text-slate-700 hover:text-blue-600 hover:border-blue-300 hover:scale-105 active:scale-95 transition-all shadow-md">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+
+                    <div id="galeri-dots" class="flex items-center gap-2 px-3 py-2 rounded-full glass-badge"></div>
+
+                    <button id="galeri-next" aria-label="Foto Berikutnya"
+                        class="w-12 h-12 rounded-2xl glass-card flex items-center justify-center text-slate-700 hover:text-blue-600 hover:border-blue-300 hover:scale-105 active:scale-95 transition-all shadow-md">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 10. HARGA KOST ==================== -->
+    <section id="harga" class="py-20 md:py-28 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+                class="glass-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden border border-blue-200/80 shadow-2xl animate-float-subtle">
+                <div
+                    class="absolute -top-24 -left-24 w-60 h-60 bg-blue-500/15 rounded-full blur-3xl pointer-events-none">
+                </div>
+                <div
+                    class="absolute -bottom-24 -right-24 w-60 h-60 bg-sky-400/20 rounded-full blur-3xl pointer-events-none">
+                </div>
+
+                <span
+                    class="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
+                    Biaya Sewa Terjangkau
+                </span>
+
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight mb-3">
+                    Harga Sewa Kost
+                </h2>
+
+                <div class="my-6">
+                    <span
+                        class="font-display font-extrabold text-5xl sm:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-blue-600 to-sky-500 block leading-tight">
+                        Rp500.000
+                    </span>
+                    <span class="text-sm font-semibold text-slate-500 block mt-1">per bulan</span>
+                </div>
+
+                <p class="text-slate-700 text-base sm:text-lg font-medium max-w-lg mx-auto mb-8">
+                    Hunian nyaman dengan fasilitas yang tersedia
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="https://wa.me/6281234567890?text=Halo%20Pengelola%20Kost%20Griya%20Landungsari,%20saya%20tertarik%20dengan%20kamar%20kost%20Rp500.000."
+                        target="_blank" rel="noopener noreferrer"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold text-base shadow-xl shadow-blue-600/30 hover:shadow-blue-600/45 hover:-translate-y-0.5 transition-all duration-300">
+                        <span>Tanya Ketersediaan Kamar</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 11. LOKASI KOST ==================== -->
+    <section id="lokasi" class="py-20 md:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl border border-white">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+                    <div class="lg:col-span-5 space-y-6">
+                        <span
+                            class="inline-block px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-600 text-xs font-bold uppercase tracking-wider">
+                            Lokasi Kost
+                        </span>
+
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+                            Lokasi Strategis di Malang
+                        </h2>
+
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            Kost Griya Landungsari berlokasi di lingkungan yang tenang, aman, dan mudah diakses dari
+                            berbagai kampus serta fasilitas umum di kota Malang.
+                        </p>
+
+                        <div class="p-5 rounded-2xl bg-slate-50/90 border border-slate-200/80 flex items-start gap-4">
+                            <div
+                                class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-md shadow-blue-600/20">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-slate-900 text-base mb-1">Alamat Kost</h3>
+                                <p class="text-slate-700 text-sm sm:text-base leading-relaxed font-medium">
+                                    Landungsari, Gang 7, Rumah Nomor 16, Malang, Jawa Timur, Indonesia.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Landungsari%2C+Gang+7%2C+Rumah+Nomor+16%2C+Malang%2C+Jawa+Timur%2C+Indonesia"
+                                target="_blank" rel="noopener noreferrer"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold text-base shadow-lg shadow-blue-600/25 hover:shadow-blue-600/40 hover:-translate-y-0.5 transition-all duration-300">
+                                <span>Lihat Lokasi di Google Maps</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <div
+                            class="w-full h-[320px] sm:h-[400px] rounded-2xl overflow-hidden border border-slate-200 shadow-inner bg-slate-100 relative">
+                            <iframe title="Peta Lokasi Kost Landungsari Gang 7 Rumah Nomor 16 Malang"
+                                class="w-full h-full border-0" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                src="https://maps.google.com/maps?q=Landungsari%2C%20Gang%207%2C%20Rumah%20Nomor%2016%2C%20Malang%2C%20Jawa%20Timur%2C+Indonesia&t=&z=16&ie=UTF8&iwloc=&output=embed">
+                            </iframe>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 12. FOOTER ==================== -->
+    <footer class="bg-white border-t border-slate-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3 text-center md:text-left">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-600/20">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-lg text-slate-900 block">Kost Griya Landungsari</span>
+                        <span class="text-xs text-slate-500">Landungsari, Gang 7, Rumah Nomor 16, Malang</span>
+                    </div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-500 text-center md:text-right">
+                    &copy; <span id="current-year"></span> Kost Griya Landungsari. Hak Cipta Dilindungi.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== LIGHTBOX MODAL ==================== -->
+    <div id="lightbox-modal"
+        class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-white/20">
+            <button id="lightbox-close" aria-label="Tutup Tampilan Gambar"
+                class="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white flex items-center justify-center transition-all">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <div class="max-h-[75vh] overflow-hidden bg-slate-950 flex items-center justify-center">
+                <img id="lightbox-img" src="" alt="Perbesar Gambar" class="max-w-full max-h-[75vh] object-contain">
+            </div>
+            <div class="p-5 bg-white">
+                <h4 id="lightbox-caption" class="font-display font-bold text-lg text-slate-900"></h4>
+                <p class="text-xs text-slate-500 mt-0.5">Kost Griya Landungsari • Malang</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>
