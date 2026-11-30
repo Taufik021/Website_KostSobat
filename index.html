@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KostSobat - Hunian Nyaman</title>
+    <title>KostSobat</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -45,38 +45,54 @@
 
     <div class="house-float">
 
-        <div class="house-3d" id="house3D">
-
-            <div class="house-roof"></div>
-
-            <div class="house-body">
-
-                <div class="house-front">
-                    <div class="window window-left"></div>
-                    <div class="door"></div>
-                    <div class="window window-right"></div>
-                </div>
-
-                <div class="house-side"></div>
-
-            </div>
-
-            <div class="house-base"></div>
-
-        </div>
+        <svg class="house-3d house-illustration" id="house3D" viewBox="0 55 640 425" role="img" aria-label="Ilustrasi rumah KostSobat bergaya isometrik">
+            <defs>
+                <linearGradient id="wallFront" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4dfbd"/><stop offset="1" stop-color="#d7b58d"/></linearGradient>
+                <linearGradient id="wallSide" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#879b7b"/><stop offset="1" stop-color="#526b58"/></linearGradient>
+                <linearGradient id="roofLeft" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#536d59"/><stop offset="1" stop-color="#30483a"/></linearGradient>
+                <linearGradient id="roofRight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#405a48"/><stop offset="1" stop-color="#263d31"/></linearGradient>
+                <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8f2ed"/><stop offset="1" stop-color="#78a9a2"/></linearGradient>
+                <linearGradient id="doorWood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9754e"/><stop offset="1" stop-color="#70472f"/></linearGradient>
+                <filter id="houseShadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="20" stdDeviation="14" flood-color="#07120d" flood-opacity=".28"/></filter>
+            </defs>
+            <ellipse cx="328" cy="439" rx="226" ry="29" fill="#07120d" opacity=".28"/>
+            <g filter="url(#houseShadow)" stroke-linejoin="round">
+                <!-- Dinding depan dan sisi -->
+                <path d="M154 205 360 143 360 373 154 421Z" fill="url(#wallFront)" stroke="#a98462" stroke-width="5"/>
+                <path d="M360 143 504 207 504 384 360 373Z" fill="url(#wallSide)" stroke="#3b5544" stroke-width="5"/>
+                <!-- Garis dasar rumah -->
+                <path d="M142 420 360 370 517 383 300 438Z" fill="#e9dcc4" stroke="#c6ae8e" stroke-width="5"/>
+                <path d="M154 402 360 355 360 373 154 421Z" fill="#bd9c77" opacity=".65"/>
+                <!-- Atap utama -->
+                <path d="M103 207 330 91 383 113 159 239Z" fill="url(#roofLeft)" stroke="#263e32" stroke-width="6"/>
+                <path d="M330 91 552 196 493 234 383 113Z" fill="url(#roofRight)" stroke="#22392e" stroke-width="6"/>
+                <path d="M103 207 159 239 383 113 330 91Z" fill="#647c64" opacity=".38"/>
+                <path d="M159 239 383 113 493 234 360 180Z" fill="#334c3b" opacity=".22"/>
+                <!-- Detail lis atap -->
+                <path d="M103 207 159 239 159 252 99 218Z" fill="#d2a873" stroke="#9c7047" stroke-width="4"/>
+                <path d="M493 234 552 196 552 211 493 249Z" fill="#c49762" stroke="#906844" stroke-width="4"/>
+                <!-- Jendela depan -->
+                <path d="M187 258 250 239 250 307 187 326Z" fill="#f7ecd6" stroke="#a98462" stroke-width="5"/>
+                <path d="M195 265 242 251 242 300 195 314Z" fill="url(#glass)" stroke="#fff8e8" stroke-width="4"/>
+                <path d="M218 258 218 307M195 289 242 275" fill="none" stroke="#f8f2e6" stroke-width="4"/>
+                <!-- Pintu -->
+                <path d="M274 231 336 212 336 368 274 382Z" fill="url(#doorWood)" stroke="#815739" stroke-width="6"/>
+                <path d="M283 243 327 230 327 357 283 367Z" fill="#966845" stroke="#d8b184" stroke-width="3"/>
+                <circle cx="315" cy="303" r="4" fill="#efcb88"/>
+                <!-- Jendela sisi -->
+                <path d="M389 202 454 230 454 294 389 269Z" fill="#f2e5ce" stroke="#435c49" stroke-width="5"/>
+                <path d="M397 211 446 232 446 285 397 266Z" fill="url(#glass)" stroke="#fff6df" stroke-width="4"/>
+                <path d="M421 221 421 276M397 238 446 258" fill="none" stroke="#f8f2e6" stroke-width="4"/>
+                <!-- Lampu depan -->
+                <path d="M164 247 178 243 178 263 164 267Z" fill="#e5bd79" stroke="#a98462" stroke-width="3"/>
+                <path d="M169 250 173 249 173 260 169 261Z" fill="#fff1b6"/>
+            </g>
+            <path d="M117 220 158 243M506 241 543 218" stroke="#f0d19c" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+        </svg>
 
     </div>
 
     <div class="house-shadow"></div>
-
-    <div class="house-caption">
-        <span></span>
-        KOSTSOBAT
-    </div>
-
-    <div class="drag-caption">
-         GESER UNTUK MEMUTAR RUMAH
-    </div>
 
 </div>
 
@@ -168,7 +184,7 @@
                 <li><span aria-hidden="true">✓</span><div><strong>Dapur bersama</strong></div></li>
                 <li><span aria-hidden="true">✓</span><div><strong>Kamar mandi Luar</strong></div></li>
                 <li><span aria-hidden="true">✓</span><div><strong>Parkiran Motor</strong></div></li>
-                <li><span aria-hidden="true">✓</span><div><str<!--  -->ong>Wifi</str></div></li>
+                <li><span aria-hidden="true">✓</span><div><strong>Air</strong></div></li>
                 <li><span aria-hidden="true">✓</span><div><strong>Listrik</strong></div></li>
                 <li><span aria-hidden="true">✓</span><div><strong>Meja Belajar</strong></div></li>
                 <li><span aria-hidden="true">✓</span><div><strong>Kasur & Batal</strong></div></li>
@@ -224,8 +240,8 @@
 
     <footer>
         <h3>KostSobat.</h3>
-        <p>Hunian nyaman untuk menemani harimu.</p>
         <p>Hak cipta 2026 KostSobat</p>
+        <p>@Taufikurahman.</p>
     </footer>
 
 </section>
