@@ -67,3 +67,182 @@
   .price-section .price-card h1{font-size:42px;margin-top:10px}
   .price-section .price-card hr{margin:14px 0}
 }
+
+/* Galeri gabungan fasilitas dan lorong memakai foto potret berukuran sedang. */
+#fasilitas .slider-container{max-width:480px}
+#fasilitas .facility-slider{gap:22px;padding:24px calc((100% - 280px)/2) 38px;scroll-padding-inline:calc((100% - 280px)/2)}
+#fasilitas .facility-card{flex-basis:280px;height:350px;border-radius:18px;scroll-snap-align:center}
+#fasilitas .card-info{padding:58px 21px 20px}
+#fasilitas .card-info h3{font-size:24px}
+@media(max-width:768px){
+  #fasilitas .slider-container{max-width:420px}
+  #fasilitas .facility-slider{gap:16px;padding:20px calc((100% - 78vw)/2) 32px;scroll-padding-inline:calc((100% - 78vw)/2)}
+  #fasilitas .facility-card{flex-basis:78vw;height:clamp(300px,96vw,350px);border-radius:17px}
+}
+
+/* Kartu samping tetap terlihat sebagai pratinjau buram di kiri dan kanan. */
+#fasilitas .slider-container{max-width:1080px}
+#fasilitas .facility-slider{padding-inline:calc((100% - 280px)/2);scroll-padding-inline:calc((100% - 280px)/2);overflow-y:hidden}
+#fasilitas .facility-card{position:relative;z-index:1;filter:blur(3px);opacity:.5;transform:scale(.86);transition:filter .35s ease,opacity .35s ease,transform .35s ease,box-shadow .35s ease}
+#fasilitas .facility-card.is-centered{z-index:2;filter:none;opacity:1;transform:scale(1);box-shadow:0 24px 55px #17251f36,0 7px 16px #17251f1c}
+@media(max-width:768px){#fasilitas .facility-slider{padding-inline:calc((100% - 78vw)/2);scroll-padding-inline:calc((100% - 78vw)/2)}#fasilitas .facility-card{filter:blur(2px);opacity:.48;transform:scale(.9)}}
+
+/* Dua kartu harga dengan susunan berdampingan dan kedalaman 3D halus. */
+.price-section{align-items:center}
+.price-section .heading{width:100%}
+.price-cards{width:min(900px,100%);display:grid;grid-template-columns:1fr 1fr;gap:24px;perspective:1200px;align-items:stretch}
+.price-cards .price-card{width:100%;max-width:none;min-height:350px;margin:0;padding:32px;text-align:left;border:1px solid #17251f12;border-top:4px solid var(--gold);border-radius:18px;box-shadow:0 18px 35px #17251f17,0 4px 9px #17251f0c;transform:rotateY(-2deg) translateZ(0);transition:transform .35s ease,box-shadow .35s ease}
+.price-cards .price-card:hover{transform:rotateY(0) translateY(-7px) translateZ(10px);box-shadow:0 28px 48px #17251f24,0 8px 14px #17251f12}
+.price-main-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#243b2e,#14231c 75%);color:#f7f4ec}
+.price-main-card::after{content:"";position:absolute;width:240px;height:240px;right:-105px;top:-115px;border:1px solid #d7a86e55;border-radius:50%;box-shadow:0 0 0 25px #d7a86e0b,0 0 0 50px #d7a86e08;pointer-events:none}
+.price-cards .price-eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#aebbb0}
+.price-amount{display:flex;align-items:flex-start;gap:7px;margin-top:30px;white-space:nowrap}
+.price-amount small{padding-top:8px;color:var(--gold);font-size:20px;font-weight:750}
+.price-amount strong{font-size:clamp(38px,4.2vw,54px);line-height:1;letter-spacing:-2px;color:#fff}
+.price-cards .month{display:block;margin-top:8px;color:#c1cbc3;font-size:13px}
+.price-description{max-width:300px;margin-top:24px;color:#c1cbc3;font-size:13px;line-height:1.8}
+.price-main-card .btn{margin-top:22px;border-radius:7px}
+.amenities-card{background:linear-gradient(150deg,#fff,#faf9f5)}
+.amenities-card h3{margin-top:8px;font-size:27px;letter-spacing:-.7px;color:var(--ink)}
+.amenity-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 12px;margin-top:20px;list-style:none}
+.amenity-list li{display:flex;align-items:center;gap:9px;min-width:0}
+.amenity-list li>span{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:50%;background:#607c661c;color:#45644c;font-size:13px;font-weight:800}
+.amenity-list li strong{display:block;font-size:12px;line-height:1.35;color:#26372d}
+.amenity-list li small{margin-top:1px;color:#7a857d;font-size:11px;line-height:1.45}
+@media(max-width:768px){.price-cards{grid-template-columns:1fr;gap:16px;max-width:480px}.price-cards .price-card{min-height:0;padding:26px;transform:none}.price-cards .price-card:hover{transform:translateY(-3px)}.price-amount{margin-top:22px}.price-amount strong{font-size:46px}.price-description{margin-top:18px}.amenity-list{gap:12px;margin-top:16px}}
+
+/* Penyegaran visual global dan carousel fasilitas berputar tanpa putus. */
+header{padding-inline:clamp(22px,7vw,110px);box-shadow:0 8px 30px #0002}
+nav a{padding:9px 13px;border-radius:999px;font-weight:600;transition:background .25s,color .25s,transform .25s}
+nav a:hover{background:#d7a86e1c;transform:translateY(-1px)}
+.btn{border-radius:8px;background:linear-gradient(135deg,#e4bd8c,#d7a86e);box-shadow:0 8px 18px #d7a86e30}
+.section{position:relative}
+.heading h2{letter-spacing:-1.8px}
+.heading>p:last-child{line-height:1.8}
+.hero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 76% 44%,#385441 0,transparent 42%),radial-gradient(ellipse at 14% 100%,#24372d 0,transparent 42%),var(--bg)}
+.hero-content{position:relative;z-index:2;max-width:560px}
+.hero-content .subtitle{display:inline-block;padding:8px 12px;border:1px solid #d7a86e50;border-radius:999px;background:#d7a86e0d}
+.hero-content>p:not(.subtitle){font-size:15px}
+.house-scene{filter:drop-shadow(0 25px 28px #0002)}
+#fasilitas{background:radial-gradient(ellipse at 50% 45%,#fff 0,#f3f0e8 64%,#ebe8df 100%)}
+#fasilitas .heading{margin-bottom:4px}
+#fasilitas .heading>p:first-child{display:inline-block;padding:7px 12px;border-radius:999px;background:#d7a86e20}
+#fasilitas .slider-container{max-width:1080px;height:445px;margin:0 auto;perspective:1300px;overflow:visible}
+#fasilitas .facility-slider{position:relative;display:block;width:100%;height:100%;padding:0;overflow:visible;scroll-snap-type:none;touch-action:pan-y;cursor:grab;transform-style:preserve-3d;user-select:none}
+#fasilitas .facility-slider.is-dragging{cursor:grabbing}
+#fasilitas .facility-card{position:absolute;left:50%;top:50%;height:350px;flex:none;overflow:hidden;border:1px solid #fff9;border-radius:22px;box-shadow:0 30px 58px #17251f38;backface-visibility:hidden;transform:translate(-50%,-50%) rotateY(var(--ring-angle)) translateZ(var(--ring-radius));transform-origin:center;transition:filter .45s ease,opacity .45s ease,box-shadow .45s ease;will-change:transform,filter,opacity}
+#fasilitas .facility-card.is-centered{filter:none;opacity:1;box-shadow:0 36px 72px #17251f48,0 10px 24px #17251f2b}
+#fasilitas .facility-card.is-centered{transform:translate(-50%,-50%) rotateY(var(--ring-angle)) translateZ(var(--ring-radius))}
+#fasilitas .facility-card.is-near{filter:blur(1.4px) saturate(.78);opacity:.72}
+#fasilitas .facility-card.is-far{filter:blur(4px) saturate(.65);opacity:.28}
+#fasilitas .facility-card img{pointer-events:none;transition:transform .7s ease}
+#fasilitas .facility-card.is-centered img{transform:scale(1.04)}
+#fasilitas .card-info{padding:80px 24px 22px;background:linear-gradient(transparent,#101a1780 35%,#101a17ed)}
+#fasilitas .card-info h3{font-size:24px;letter-spacing:-.5px}
+#fasilitas .swipe-text{margin-top:0;color:#727e75;font-weight:700}
+.price-cards .price-card{border-radius:22px}
+.price-main-card{background:radial-gradient(circle at 100% 0,#405944 0,transparent 45%),linear-gradient(145deg,#243b2e,#14231c 75%)}
+.amenities-card{background:linear-gradient(145deg,#fff,#f6f5ee)}
+.location-content{align-items:stretch}
+.map{border:5px solid #ffffff12;box-shadow:0 24px 60px #0003}
+.location-info{background:linear-gradient(145deg,#22372a,#17251f);border:1px solid #ffffff10;box-shadow:0 24px 60px #0003}
+footer{padding-bottom:10px}
+@media(max-width:768px){
+  header{padding:12px 16px}
+  nav a{padding:7px 10px}
+  .hero-content .subtitle{letter-spacing:2px}
+  #fasilitas .slider-container{height:390px}
+  #fasilitas .facility-card{height:310px;border-radius:19px}
+  #fasilitas .facility-card.is-centered{transform:translate(-50%,-50%) rotateY(var(--ring-angle)) translateZ(var(--ring-radius))}
+  #fasilitas .card-info{padding:70px 20px 20px}
+  #fasilitas .card-info h3{font-size:21px}
+}
+@media(max-width:420px){
+  #fasilitas .slider-container{height:355px}
+  #fasilitas .facility-card{height:285px}
+  #fasilitas .card-info h3{font-size:19px}
+}
+
+/* Skala elemen sedikit lebih kecil agar tiap bagian terasa ringan. */
+@media(min-width:769px){
+  .section{padding-top:44px;padding-bottom:44px}
+  .heading{margin-bottom:22px}
+  .hero{padding-top:30px;padding-bottom:30px}
+  .house-scene{height:min(370px,calc(100svh - 190px))}
+  .house-float{transform:scale(.72)}
+  #fasilitas .slider-container{max-width:920px;height:400px}
+  #fasilitas .facility-card{height:300px}
+  .price-cards{max-width:840px;gap:20px}
+  .price-cards .price-card{min-height:320px;padding:28px}
+}
+@media(max-width:768px){
+  .section{padding-top:58px;padding-bottom:58px}
+  .hero h1{font-size:42px}
+  .house-scene{height:340px}
+  #fasilitas .slider-container{height:330px}
+  #fasilitas .facility-card{height:255px}
+  .price-cards .price-card{padding:23px}
+}
+@media(max-width:420px){
+  #fasilitas .slider-container{height:310px}
+  #fasilitas .facility-card{height:235px}
+}
+
+/* Gunakan lebih banyak lebar layar laptop tanpa memotong konten. */
+@media(min-width:769px){
+  .section{padding-left:clamp(34px,5vw,78px);padding-right:clamp(34px,5vw,78px)}
+  .hero{padding-left:clamp(44px,6vw,96px);padding-right:clamp(44px,6vw,96px)}
+  #fasilitas .slider-container{width:100%;max-width:1250px}
+  #fasilitas .facility-card{max-width:calc(100vw - 80px)}
+  .price-cards{width:100%;max-width:1100px}
+  .location-content{width:100%;max-width:1250px;margin-inline:auto}
+}
+@media(min-width:769px) and (max-width:1000px){
+  .section{padding-left:34px;padding-right:34px}
+  .hero{padding-left:40px;padding-right:40px}
+}
+
+/* Teks dan kolom desktop mengikuti ruang laptop agar tidak terpotong. */
+.hero,.section,.hero-content,.location-content,.location-info,.price-cards,.price-card,.map{min-width:0;max-width:100%}
+.hero h1,.heading h2,.location-info h2,.location-info p,.price-card,.amenity-list li strong{overflow-wrap:break-word}
+.location-info p{line-height:1.75}
+@media(min-width:769px) and (max-width:1100px){
+  header{padding-left:22px;padding-right:22px}
+  nav{gap:5px}
+  nav a{padding:7px 8px;font-size:12px}
+  .hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:20px;padding-left:30px;padding-right:30px}
+  .hero h1{font-size:clamp(38px,4.4vw,48px);letter-spacing:-2px}
+  .price-cards{gap:14px}
+  .price-cards .price-card{padding:22px}
+  .amenity-list{gap:11px 8px}
+  .amenity-list li{gap:7px}
+  .amenity-list li strong{font-size:11px}
+}
+@media(min-width:769px) and (max-width:900px){
+  .location-content{grid-template-columns:minmax(0,1fr)}
+  .map{height:280px}
+  .location-info{padding:24px}
+}
+@media(min-width:769px) and (max-height:760px){
+  .section{padding-top:32px;padding-bottom:32px}
+  #fasilitas .slider-container{height:350px}
+  #fasilitas .facility-card{height:270px}
+  .map{height:270px}
+  .price-cards .price-card{min-height:290px}
+}
+
+/* Perkecil galeri fasilitas saja agar proporsinya lebih nyaman. */
+#fasilitas .slider-container{height:360px}
+#fasilitas .facility-card{height:270px}
+#fasilitas .card-info{padding:64px 20px 18px}
+#fasilitas .card-info h3{font-size:22px}
+@media(max-width:768px){
+  #fasilitas .slider-container{height:315px}
+  #fasilitas .facility-card{height:235px}
+  #fasilitas .card-info{padding:58px 18px 16px}
+}
+@media(max-width:420px){
+  #fasilitas .slider-container{height:295px}
+  #fasilitas .facility-card{height:220px}
+  #fasilitas .card-info h3{font-size:19px}
+}
