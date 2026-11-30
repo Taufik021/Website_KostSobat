@@ -1,4 +1,4 @@
-
+﻿
 /* =================================
    SLIDER FASILITAS
 ================================= */
@@ -37,7 +37,7 @@ facilitySlider.addEventListener("pointermove", (e) => {
 
 const floors = [
     {
-        title: "Lantai 1 - Kamar 1, 2, 3",
+        title: "Lorong Lantai 1",
         images: [
             "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400",
             "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1400",
@@ -46,7 +46,7 @@ const floors = [
     },
 
     {
-        title: "Lantai 2 - Kamar 4, 5",
+        title: "Lorong Lantai 2",
         images: [
             "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400",
             "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1400",
@@ -55,7 +55,7 @@ const floors = [
     },
 
     {
-        title: "Lantai 2 - Kamar 6, 7",
+        title: "Lorong Lantai 2",
         images: [
             "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1400",
             "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400",
@@ -64,7 +64,7 @@ const floors = [
     },
 
     {
-        title: "Lantai 2 - Kamar 8, 9, 10, 11, 12",
+        title: "Lorong Lantai 2",
         images: [
             "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1400",
             "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400",
@@ -73,7 +73,7 @@ const floors = [
     },
 
     {
-        title: "Lantai 3 - Kamar 13",
+        title: "Lorong Lantai 3",
         images: [
             "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1400",
             "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1400",
@@ -359,3 +359,4 @@ function stopDragging() {
 houseScene.addEventListener("pointerup", stopDragging);
 
 houseScene.addEventListener("pointercancel", stopDragging);
+
