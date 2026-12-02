@@ -1,10 +1,10 @@
-﻿
+
 /* =================================
    SLIDER FASILITAS
 ================================= */
 
 const facilitySlider = document.getElementById("facilitySlider");
-const facilityCards = Array.from(facilitySlider.children);
+const facilityCards = facilitySlider ? Array.from(facilitySlider.children) : [];
 const reduceFacilityMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let facilityRotation = 0;
 let facilityPointerX = 0;
@@ -15,13 +15,16 @@ let facilityDidDrag = false;
 let facilityLastFrame = 0;
 
 function renderFacilityRing() {
+    if (!facilitySlider || facilityCards.length === 0) return;
     const count = facilityCards.length;
     const compact = window.innerWidth <= 768;
     const availableWidth = facilitySlider.clientWidth;
-    const cardWidth = compact ? Math.min(window.innerWidth * 0.52, 210) : 220;
+    const cardWidth = compact ? Math.min(window.innerWidth * 0.48, 195) : 205;
+    const minSpacingRadius = (cardWidth + 24) / (2 * Math.sin(Math.PI / count));
     const radius = compact
-        ? Math.min(185, window.innerWidth * 0.46)
-        : Math.min(310, Math.max(130, availableWidth * 0.33));
+        ? Math.min(205, Math.max(150, window.innerWidth * 0.48))
+        : Math.min(Math.max(310, minSpacingRadius), Math.max(140, availableWidth * 0.38));
+    const centerThreshold = 180 / count;
 
     facilityCards.forEach((card, index) => {
         const angle = (360 / count) * index + facilityRotation;
@@ -30,10 +33,10 @@ function renderFacilityRing() {
         card.style.width = `${cardWidth}px`;
         card.style.setProperty("--ring-radius", `${radius}px`);
         card.style.setProperty("--ring-angle", `${angle}deg`);
-        card.classList.toggle("is-centered", distanceFromFront < 26);
-        card.classList.toggle("is-near", distanceFromFront >= 26 && distanceFromFront < 78);
+        card.classList.toggle("is-centered", distanceFromFront < centerThreshold);
+        card.classList.toggle("is-near", distanceFromFront >= centerThreshold && distanceFromFront < 78);
         card.classList.toggle("is-far", distanceFromFront >= 78);
-        card.setAttribute("aria-current", distanceFromFront < 26 ? "true" : "false");
+        card.setAttribute("aria-current", distanceFromFront < centerThreshold ? "true" : "false");
     });
 }
 
@@ -49,114 +52,96 @@ function animateFacilityRing(timestamp) {
     requestAnimationFrame(animateFacilityRing);
 }
 
-facilitySlider.addEventListener("pointerdown", event => {
-    facilityDragging = true;
-    facilityDidDrag = false;
-    facilityPausedBeforePress = facilityPaused;
-    facilityPaused = true;
-    facilityPointerX = event.clientX;
-    facilitySlider.classList.add("is-dragging");
-    facilitySlider.setPointerCapture(event.pointerId);
-});
-
-facilitySlider.addEventListener("pointermove", event => {
-    if (!facilityDragging) return;
-    const distance = event.clientX - facilityPointerX;
-    if (Math.abs(event.clientX - facilityPointerX) > 3) facilityDidDrag = true;
-    facilityRotation += distance * 0.16;
-    facilityPointerX = event.clientX;
-    renderFacilityRing();
-});
-
-function releaseFacilityRing() {
-    facilityDragging = false;
-    facilitySlider.classList.remove("is-dragging");
-}
-
-facilitySlider.addEventListener("click", () => {
-    if (facilityDidDrag) {
+if (facilitySlider && facilityCards.length > 0) {
+    facilitySlider.addEventListener("pointerdown", event => {
+        facilityDragging = true;
         facilityDidDrag = false;
-        return;
+        facilityPausedBeforePress = facilityPaused;
+        facilityPaused = true;
+        facilityPointerX = event.clientX;
+        facilitySlider.classList.add("is-dragging");
+        facilitySlider.setPointerCapture(event.pointerId);
+    });
+
+    facilitySlider.addEventListener("pointermove", event => {
+        if (!facilityDragging) return;
+        const distance = event.clientX - facilityPointerX;
+        if (Math.abs(distance) > 3) facilityDidDrag = true;
+        facilityRotation += distance * 0.16;
+        facilityPointerX = event.clientX;
+        renderFacilityRing();
+    });
+
+    function releaseFacilityRing(shouldToggle) {
+        if (!facilityDragging) return;
+        facilityDragging = false;
+        facilitySlider.classList.remove("is-dragging");
+        if (facilityDidDrag) {
+            facilityPaused = facilityPausedBeforePress;
+        } else if (shouldToggle) {
+            facilityPaused = !facilityPausedBeforePress;
+        }
+        facilitySlider.classList.toggle("is-paused", facilityPaused);
+        facilityDidDrag = false;
     }
-    facilityPaused = !facilityPausedBeforePress;
-    facilitySlider.classList.toggle("is-paused", facilityPaused);
-});
 
-facilitySlider.addEventListener("pointerup", releaseFacilityRing);
-facilitySlider.addEventListener("pointercancel", releaseFacilityRing);
-facilitySlider.addEventListener("lostpointercapture", releaseFacilityRing);
-window.addEventListener("resize", renderFacilityRing);
+    facilitySlider.addEventListener("pointerup", () => releaseFacilityRing(true));
+    facilitySlider.addEventListener("pointercancel", () => releaseFacilityRing(false));
+    facilitySlider.addEventListener("lostpointercapture", () => releaseFacilityRing(false));
+    window.addEventListener("resize", renderFacilityRing);
 
-renderFacilityRing();
-if (!reduceFacilityMotion) requestAnimationFrame(animateFacilityRing);
+    renderFacilityRing();
+    if (!reduceFacilityMotion) requestAnimationFrame(animateFacilityRing);
+}
 
 
 /* =================================
-   KONTROL RUMAH 3D
+   KONTROL PUTAR FOTO HALAMAN UTAMA
 ================================= */
 
-const houseScene = document.getElementById("houseScene");
-const house3D = document.getElementById("house3D");
+const heroMedia = document.getElementById("heroMedia");
+const heroPhoto = document.getElementById("heroPhoto");
 
-let rotationY = 24;
-let rotationX = -8;
+if (heroMedia && heroPhoto) {
+    let heroRotationY = 0;
+    let heroRotationX = 0;
+    let heroStartX = 0;
+    let heroStartY = 0;
+    let heroDragging = false;
 
-let startX = 0;
-let startY = 0;
+    function updateHeroPhotoRotation() {
+        heroPhoto.style.transform = `rotateX(${heroRotationX}deg) rotateY(${heroRotationY}deg)`;
+    }
 
-let dragging = false;
+    heroMedia.addEventListener("pointerdown", event => {
+        heroDragging = true;
+        heroStartX = event.clientX;
+        heroStartY = event.clientY;
+        heroMedia.classList.add("is-dragging");
+        heroMedia.setPointerCapture(event.pointerId);
+    });
 
-function updateHouseRotation() {
+    heroMedia.addEventListener("pointermove", event => {
+        if (!heroDragging) return;
+        const moveX = event.clientX - heroStartX;
+        const moveY = event.clientY - heroStartY;
 
-    house3D.style.transform =
-        `rotateX(${rotationX}deg) rotateY(${rotationY}deg)`;
+        heroRotationY = Math.max(-24, Math.min(24, heroRotationY + moveX * 0.35));
+        heroRotationX = Math.max(-12, Math.min(12, heroRotationX - moveY * 0.25));
 
+        heroStartX = event.clientX;
+        heroStartY = event.clientY;
+        updateHeroPhotoRotation();
+    });
+
+    function stopHeroDragging() {
+        if (!heroDragging) return;
+        heroDragging = false;
+        heroMedia.classList.remove("is-dragging");
+    }
+
+    heroMedia.addEventListener("pointerup", stopHeroDragging);
+    heroMedia.addEventListener("pointercancel", stopHeroDragging);
+    heroMedia.addEventListener("lostpointercapture", stopHeroDragging);
 }
-
-// Mulai menggeser
-houseScene.addEventListener("pointerdown", function(e) {
-
-    dragging = true;
-
-    startX = e.clientX;
-    startY = e.clientY;
-
-    houseScene.classList.add("dragging");
-
-    houseScene.setPointerCapture(e.pointerId);
-
-});
-
-// Ketika jari atau mouse digeser
-houseScene.addEventListener("pointermove", function(e) {
-
-    if (!dragging) return;
-
-    const moveX = e.clientX - startX;
-    const moveY = e.clientY - startY;
-
-    rotationY += moveX * 0.7;
-    rotationX -= moveY * 0.5;
-
-    rotationX = Math.max(-45, Math.min(45, rotationX));
-
-    startX = e.clientX;
-    startY = e.clientY;
-
-    updateHouseRotation();
-
-});
-
-// Berhenti menggeser
-function stopDragging() {
-
-    dragging = false;
-
-    houseScene.classList.remove("dragging");
-
-}
-
-houseScene.addEventListener("pointerup", stopDragging);
-
-houseScene.addEventListener("pointercancel", stopDragging);
 
